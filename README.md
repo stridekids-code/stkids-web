@@ -1,17 +1,20 @@
-# STRIDE Kids Performance – stridekidsth.com
+# STRIDE Kids Performance – เว็บไซต์
 
-หน้า Coming Soon พร้อมนับถอยหลังถึงวันเปิดยิม 10 มกราคม 2570 (สาขาทาวน์อินทาวน์)
+หน้า Coming Soon + ฟอร์มลงชื่อ Founding Member (ไทย/อังกฤษ) สร้างด้วย Next.js และ deploy บน Vercel
 
-- `index.html` หน้าเว็บทั้งหมด (HTML/CSS/JS ในไฟล์เดียว)
-- `assets/` รูปที่ปรับขนาดแล้วสำหรับเว็บ
-- `images/` รูปต้นฉบับ (ไม่ถูกอัปขึ้นเว็บ)
+- `src/app/[lang]/dictionaries.ts` ข้อความทั้งหมดของหน้าเว็บ (TH/EN)
+- `src/components/WaitlistForm.tsx` + `src/app/[lang]/actions.ts` ฟอร์มลงชื่อ ส่งข้อมูลไปที่ env `WAITLIST_WEBHOOK_URL`
+- `public/assets/` รูปยิมที่ปรับขนาดแล้ว (ย้ายมาจากหน้า Coming Soon เดิม)
+- `images/` รูปต้นฉบับ (ไม่ถูกเสิร์ฟบนเว็บ)
 
-## แก้ข้อมูลติดต่อ
-เปิด `index.html` หา `const CONTACT` แล้วใส่ลิงก์ LINE, Facebook, เบอร์โทร, Google Maps, ที่อยู่
-ช่องไหนว่าง ปุ่ม/บรรทัดนั้นจะถูกซ่อนอัตโนมัติ
+หน้า Coming Soon แบบไฟล์เดียวเดิม (Cloudflare Workers, `index.html`) ยังอยู่ใน git history ที่ commit `ed40d7e`
 
-## Deploy (Cloudflare Workers static assets)
+## รันในเครื่อง
 ```
-npx wrangler login
-npx wrangler deploy
+npm ci
+npm run dev
 ```
+
+## Environment variables
+- `NEXT_PUBLIC_SITE_URL` URL จริงของเว็บ เช่น `https://stridekidsth.com`
+- `WAITLIST_WEBHOOK_URL` ปลายทางรับข้อมูลคนลงชื่อ (ยังไม่ได้ตั้ง)

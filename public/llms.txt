@@ -1,0 +1,9 @@
+# Stride Kids Performance Studio
+
+> Performance training studio for kids and teen athletes in Bangkok. Slogan: BUILT TO PERFORM. New studio at Town in Town, Bangkok: soft opening mid-January 2027, grand opening 20 February 2027.
+
+Stride Kids trains young athletes in speed and agility, age-appropriate strength and injury prevention, and measures progress with a fitness (performance) test before starting and at regular re-tests.
+
+## Pages
+- [Thai home page](/th): overview, founding member sign-up, FAQ (Thai)
+- [English home page](/en): overview, founding member sign-up, FAQ (English)

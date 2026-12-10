@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-plex), system-ui, sans-serif;
+  --font-display: var(--font-archivo), var(--font-kanit), sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-plex), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+/* Brand display type: Archivo 900 Italic for Latin, Kanit Bold Italic for Thai */
+.font-display {
+  font-family: var(--font-archivo), var(--font-kanit), sans-serif;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+}
+.font-display-th {
+  font-family: var(--font-kanit), sans-serif;
+  font-weight: 700;
+  font-style: italic;
+  line-height: 1.3;
+}
+
+/* Diagonal yellow tape motif from the studio floor */
+.tape {
+  background: repeating-linear-gradient(
+    -45deg,
+    #ffd100 0 14px,
+    #0e0e0e 14px 28px
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

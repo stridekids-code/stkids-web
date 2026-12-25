@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ริชเมนู LINE · Stride Kids</title>
+<link rel="icon" href="favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:ital,wght@0,500;1,700&family=IBM+Plex+Sans+Thai:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<form id="login" class="login" hidden>
+  <img src="logo-white.png" alt="Stride Kids Performance">
+  <h1>จัดการริชเมนู LINE</h1>
+  <input type="text" name="username" value="stride" autocomplete="username" hidden>
+  <label for="password">รหัสผ่าน</label>
+  <input id="password" type="password" autocomplete="current-password" required>
+  <button class="primary">เข้าสู่ระบบ</button>
+  <p id="loginError" class="error" role="alert"></p>
+</form>
+
+<div id="app" hidden>
+  <header>
+    <img src="logo-white.png" alt="Stride Kids Performance">
+    <p id="account" class="account"></p>
+    <button id="logout" class="quiet">ออกจากระบบ</button>
+  </header>
+
+  <main>
+    <nav aria-label="เมนูที่บันทึกไว้">
+      <div class="nav-head">
+        <h2>เมนูของร้าน</h2>
+        <button id="add">สร้างเมนู</button>
+      </div>
+      <ul id="menus"></ul>
+    </nav>
+
+    <section class="stage" aria-label="ตัวอย่าง">
+      <div class="phone">
+        <div class="chat"><p>ลูกค้าจะเห็นเมนูแบบนี้ในห้องแชท<br>แตะช่องเพื่อแก้</p></div>
+        <div class="board">
+          <canvas id="canvas" width="2500" height="1686" aria-hidden="true"></canvas>
+          <div id="hits"></div>
+        </div>
+        <div class="bar" id="bar"></div>
+      </div>
+      <div class="actions">
+        <button id="save">บันทึกแบบ</button>
+        <button id="publish" class="primary">เผยแพร่ไปที่ LINE</button>
+      </div>
+      <label class="check"><input type="checkbox" id="main" checked> แสดงเป็นเมนูหลักให้ลูกค้าทุกคน</label>
+      <p id="message" class="message" role="status"></p>
+    </section>
+
+    <section class="panel" aria-label="แก้ไขเมนู">
+      <fieldset>
+        <legend>ทั้งเมนู</legend>
+        <label>ชื่อเมนู (ลูกค้าไม่เห็น)<input id="name" maxlength="60"></label>
+        <label>ข้อความบนแถบเมนู (ไม่เกิน 14 ตัวอักษร)<input id="chatBarText" maxlength="14"></label>
+        <label class="check"><input type="checkbox" id="open"> เปิดเมนูให้เลยเมื่อลูกค้าเข้าแชท</label>
+        <span class="label" id="layoutLabel">เลย์เอาต์</span>
+        <div id="layouts" class="layouts" role="group" aria-labelledby="layoutLabel"></div>
+        <label class="file">ใช้ภาพสำเร็จทั้งเมนู เช่น ภาพจาก Canva
+          <small id="fullHint"></small>
+          <input type="file" id="fullImage" accept="image/png,image/jpeg,image/webp"></label>
+        <button id="clearFull" class="quiet" hidden>เอาภาพทั้งเมนูออก</button>
+      </fieldset>
+
+      <fieldset>
+        <legend id="cellTitle">ช่อง 1</legend>
+        <div id="look">
+          <label>ข้อความ<input id="title" maxlength="30"></label>
+          <label>ข้อความรอง<input id="sub" maxlength="40"></label>
+          <span class="label" id="iconLabel">ไอคอน</span>
+          <div id="icons" class="icons" role="group" aria-labelledby="iconLabel"></div>
+          <span class="label" id="colorLabel">สี</span>
+          <div id="colors" class="colors" role="group" aria-labelledby="colorLabel"></div>
+          <label class="file">รูปพื้นหลังของช่องนี้<input type="file" id="cellImage" accept="image/png,image/jpeg,image/webp"></label>
+          <button id="clearCell" class="quiet" hidden>เอารูปออก</button>
+        </div>
+        <label>เมื่อลูกค้ากด
+          <select id="actionType">
+            <option value="message">ส่งข้อความในแชท</option>
+            <option value="uri">เปิดลิงก์</option>
+            <option value="tel">โทรออก</option>
+            <option value="switch">สลับไปเมนูอื่น</option>
+            <option value="none">ไม่ทำอะไร</option>
+          </select></label>
+        <label id="valueWrap"><span id="valueLabel"></span><input id="actionValue"></label>
+        <label id="targetWrap" hidden>เมนูปลายทาง<select id="target"></select></label>
+      </fieldset>
+
+      <fieldset class="danger">
+        <legend>เอาออก</legend>
+        <button id="unpublish">หยุดแสดงใน LINE</button>
+        <button id="remove">ลบเมนูนี้</button>
+      </fieldset>
+    </section>
+  </main>
+</div>
+
+<dialog id="confirm">
+  <p id="confirmText"></p>
+  <form method="dialog"><button value="no">ยกเลิก</button><button value="yes" class="primary" id="confirmYes"></button></form>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "stride-line-admin",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // ไม่ใส่ id: wrangler สร้าง KV ให้เองตอน deploy ครั้งแรก
+  "kv_namespaces": [{ "binding": "MENUS" }],
+  // จำกัดการลองรหัสผ่าน 5 ครั้งต่อนาทีต่อ IP
+  "ratelimits": [
+    { "name": "LOGIN_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ]
+  // Secrets ที่ต้องตั้งใน Cloudflare: LINE_CHANNEL_ID, LINE_CHANNEL_SECRET, ADMIN_PASSWORD
+}
